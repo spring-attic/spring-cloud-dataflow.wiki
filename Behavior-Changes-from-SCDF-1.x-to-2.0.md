@@ -1,8 +1,8 @@
-This document is a means to guide you with the migration from Spring Cloud Data Flow 1.x to the 2.0 release. 
+This document is a means to guide you with the migration from Spring Cloud Data Flow v1.x to the v2.0 release. 
 
 # General
 
-The primary motivation for the v2.0 major release is to bring the foundation up-to-date with Spring Boot and Spring Cloud's latest stack (v2.1), and likewise to also bring JDK 9, JDK 10, and JDK 11 compatibility.
+The primary motivation for the v2.0 is to bring the Spring Cloud Data Flow foundation up-to-date with Spring Boot and Spring Cloud's latest stack (v2.1, as of Jan 2019), and likewise to also bring JDK 9, JDK 10, and JDK 11 compatibility.
 
 **Spring Cloud Data Flow v2.0 _requires_ Java 8 or later**. Java 6 and Java 7 are no longer supported.
 
@@ -10,20 +10,31 @@ The primary motivation for the v2.0 major release is to bring the foundation up-
 
 Following are the important themes to pay attention to when switching over from v1.x to v2.0.
 
-- Single-server for all the supported platforms
-- Classic mode is deprecated
-- Analytics component moved to a standalone application
-- Deprecating Metrics Collector in favor of Micrometer 
-- Changes to whitelist-properties
-- Property configuration changes for Kubernetes
-- Redesigned connectors for PCF
+- [Single-server for all the supported platforms](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#single-server-for-all-the-supported-platforms)
+- [Classic mode is deprecated](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#classic-mode-is-deprecated)
+- [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
+- [Deprecating Metrics Collector in favor of Micrometer](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#metrics-collector-is-deprecated-in-favor-of-micrometer)
+- [Changes to whitelist-properties](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#changes-to-whitelist-properties)
+- Configuration and formatting changes
+- [Property configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
+- [Redesigned cloud-connectors for PCF](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#redesigned-connectors-for-pcf)
 
 ## Single-server for all the supported platforms
+Beginning with Spring Cloud Data Flow v2.0, we have consolidated the Local, Cloud Foundry, and Kubernetes servers into a single server. Instead of building, maintaining, and shipping individual server-implementations, we have consolidated them into a single server, and all the [supported platform-specific](https://github.com/spring-cloud/spring-cloud-dataflow#components) deployer implementation libraries are bundled in it.
+
+That would mean, as a user, you don’t need to pick different JARs or Docker-images depending on what platform you want to run.
+
+The other notable benefit to this approach is the ability to configure the single-server with multiple platform backends. The same server can be configured against Local, "n" number of Cloud Foundry org/space combinations, and as well against "n" number of Kubernetes clusters and the associated namespace. At the time of stream-deployment or task-launches, you would be able to pick-and-choose the platform where you want to orchestrate the deployment. It would further simplify and promote CI/CD practices for data pipelines.
+
+The [getting-started](http://docs.spring.io/spring-cloud-dataflow/docs/2.0.0.BUILD-SNAPSHOT/reference/htmlsingle/#getting-started) steps for each platform remains mostly the same. One significant change is how Tasks are configured, as we are opening up the capability for Tasks to be launched across different platforms as well.
+
+Laastly, we intend to continue to support the Spring Cloud Data Flow's v1.x branch of CloudFoundry-server, Local-server, and Kubernetes-server for a period of at least a year from the general availability of v2.0 GA release.
+
 ## Classic-mode is deprecated
 ## Analytics component moved to a standalone application
 ## Metrics Collector is deprecated in favor of Micrometer 
 ## Changes to whitelist-properties
-## Configuration property formatting changes
+## Configuration and formatting changes
 ## Configuration property changes for Kubernetes
 ## Redesigned connectors for PCF
 
