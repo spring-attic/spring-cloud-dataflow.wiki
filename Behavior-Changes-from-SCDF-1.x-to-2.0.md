@@ -31,6 +31,10 @@ The [getting-started](http://docs.spring.io/spring-cloud-dataflow/docs/2.0.0.BUI
 Laastly, we intend to continue to support the Spring Cloud Data Flow's v1.x branch of CloudFoundry-server, Local-server, and Kubernetes-server for a period of at least a year from the general availability of v2.0 GA release.
 
 ## Classic-mode is deprecated
+The 1.x series, we used to have two different modes for streams, i.e., Classic and Skipper-modes. In v2.0, there is just one mode, and it is the Skipper-mode by default to deploy streams. In this mode, it is _required_ to provision and configure Skipper as a companion service to SCDF, not only to deploy and manage event-driven streaming applications but also leverage Skipper to rolling-upgrade and rolling-downgrade them. 
+
+The Data Flow server creates and launches tasks as before, so no change between 1.x and 2.0; however, there's additional flexibility now to pick-and-choose the platform backend to orchestrate Tasks.
+
 ## Analytics component moved to a standalone application
 ## Metrics Collector is deprecated in favor of Micrometer 
 ## Changes to whitelist-properties
