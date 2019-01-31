@@ -70,6 +70,14 @@ We have also started teasing out the native integration of Grafana widgets in SC
 In the future, we will explore the option to embed the widgets in SCDF's Dashboard natively.
 
 ## Analytics component moved to a standalone application
+Again, in favor of what we will get out-of-the-box from Micrometer, we are deprecating Analytics support in SCDF v2.0. 
+
+Notes:
+- "Analytics" tab is removed from the Dashboard. 
+- The "Analytics" code from SCDF including the UI fragments were separated into a standalone project. If someone wants to use it, they can fork the standalone project.
+- Field Value Counter, Aggregate Counter, and Counter applications will be renamed to include "redis" in the name because that's the only store it supports today anyway.
+- In the future, we will create Micrometer based "new apps" to replicate what the Field Value Counter, Aggregate Counter, and Counter apps have to offer today, functionality-wise.
+
 ## Changes to whitelist-properties
 ## Configuration and formatting changes
 ## Redesigned connectors for PCF
