@@ -13,8 +13,8 @@ Following are the important themes to pay attention to when switching over from 
 - [Single-server for all the supported platforms](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#single-server-for-all-the-supported-platforms)
 - [Classic mode is deprecated](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#classic-mode-is-deprecated)
 - [Configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
-- [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
 - [Deprecating Metrics Collector in favor of Micrometer](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#metrics-collector-is-deprecated-in-favor-of-micrometer)
+- [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
 - [Changes to whitelist-properties](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#changes-to-whitelist-properties)
 - Configuration and formatting changes
 - [Redesigned cloud-connectors for PCF](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#redesigned-connectors-for-pcf)
@@ -58,8 +58,18 @@ data:
                     readinessProbeDelay: 120
 ```
 
-## Analytics component moved to a standalone application
 ## Metrics Collector is deprecated in favor of Micrometer 
+Metrics and monitoring are key for streaming and batch-processing use-cases. We have had several requirements from the community and customers towards it, and to address such needs, we have created [Metrics Collector](https://github.com/spring-cloud/spring-cloud-dataflow-metrics-collector) as a means to be a companion service for SCDF, to collect, aggregate, and present streaming application message-rates via REST-API.
+
+To support more comprehensive metrics and monitoring requirements, in v2.0, we are **deprecating Metrics Collector** in favor of Micrometer, and the desired [backend monitoring systems](https://micrometer.io/docs).
+
+By default, we are shipping Micrometer dependency for Prometheus and InfluxDB in the [v2.1/Einstein streaming applications](https://github.com/spring-cloud-stream-app-starters/app-starters-release/releases/tag/vEinstein.M2). SCDF on the other hand, it includes the instrumentation to render the useful metrics via the sample Grafana Dashboard widgets, for both [Prometheus](https://github.com/spring-cloud/spring-cloud-dataflow/tree/master/src/grafana/prometheus/docker) and [InfluxDB](https://github.com/spring-cloud/spring-cloud-dataflow/tree/master/src/grafana/influxdb/docker).
+
+We have also started teasing out the native integration of Grafana widgets in SCDF's dashboard. To that end, we have a simple link in stream-list page in SCDF, which can launch the Grafana dashboard with context-specific information of a stream automatically populated. 
+
+In the future, we will explore the option to embed the widgets in SCDF's Dashboard natively.
+
+## Analytics component moved to a standalone application
 ## Changes to whitelist-properties
 ## Configuration and formatting changes
 ## Redesigned connectors for PCF
