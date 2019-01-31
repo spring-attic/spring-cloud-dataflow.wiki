@@ -40,7 +40,23 @@ Any global configuration override of [KubernetesDeployerProperties](https://gith
 
 See [`skipper-config-rabbit.yaml`](https://github.com/spring-cloud/spring-cloud-dataflow/blob/master/src/kubernetes/skipper/skipper-config-rabbit.yaml#L8-L23) and [`skipper-config-kafka.yaml`](https://github.com/spring-cloud/spring-cloud-dataflow/blob/master/src/kubernetes/skipper/skipper-config-kafka.yaml) for reference. 
 
-Specifically, pay attention to the "accounts" hierarchy, and the relevant sub-properties chained under it - any global `KubernetesDeployerProperties` override will have to be setup at this level.
+Specifically, pay attention to the "accounts" hierarchy, and the relevant sub-properties chained under it - any global overrides will have to be setup at this level. 
+
+Example:
+```
+data:
+  application.yaml: |-
+    spring:
+      cloud:
+        skipper:
+          server:
+            platform:
+              kubernetes:
+                accounts:
+                  default:
+                    livenessProbePath: /health
+                    readinessProbeDelay: 120
+```
 
 ## Analytics component moved to a standalone application
 ## Metrics Collector is deprecated in favor of Micrometer 
