@@ -12,11 +12,11 @@ Following are the important themes to pay attention to when switching over from 
 
 - [Single-server for all the supported platforms](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#single-server-for-all-the-supported-platforms)
 - [Classic mode is deprecated](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#classic-mode-is-deprecated)
+- Configuration and formatting changes
 - [Configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
 - [Deprecating Metrics Collector in favor of Micrometer](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#metrics-collector-is-deprecated-in-favor-of-micrometer)
 - [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
 - [Changes to whitelist-properties](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#changes-to-whitelist-properties)
-- Configuration and formatting changes
 - [Redesigned cloud-connectors for PCF](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#redesigned-connectors-for-pcf)
 
 ## Single-server for all the supported platforms
@@ -34,6 +34,13 @@ Lastly, we intend to continue to support the Spring Cloud Data Flow's v1.x branc
 The 1.x series, we used to have two different modes for streams, i.e., Classic and Skipper-modes. In v2.0, there is just one mode, and it is the Skipper-mode by default to deploy streams. In this mode, it is _required_ to provision and configure Skipper as a companion service to SCDF, not only to deploy and manage event-driven streaming applications but also leverage Skipper to rolling-upgrade and rolling-downgrade them. 
 
 The Data Flow server creates and launches tasks as before, so no change between 1.x and 2.0; however, there's additional flexibility now to pick-and-choose the platform backend to orchestrate Tasks.
+
+## Configuration format changes
+With there's only a single server (single binary), it is possible to define multiple platform backends as discussed earlier. To define multiple platform backends, please follow the conventions defined in Skipper [TODO: link or define it some more]. 
+
+The Tasks follow a similar pattern to define the backend configurations. [TODO: add an example]
+
+Also, with Boot 2.1.x at the foundation, we have new property "format changes" to take into account in SCDF. TODO: Define `MAVEN_REMOTEREPOSITORIES[REPO1]_URL:` and others.
 
 ## Configuration changes for Kubernetes
 Any global configuration override of [KubernetesDeployerProperties](https://github.com/spring-cloud/spring-cloud-deployer-kubernetes/blob/master/src/main/java/org/springframework/cloud/deployer/spi/kubernetes/KubernetesDeployerProperties.java) such as `readinessProbeDelay`, `livenessProbePath`, or others, they should be represented in Skipper's platform-specific "account" following the conventions defined in the binder-specific configurations. 
@@ -79,6 +86,5 @@ Notes:
 - In the future, we will create Micrometer based "new apps" to replicate what the Field Value Counter, Aggregate Counter, and Counter apps have to offer today, functionality-wise.
 
 ## Changes to whitelist-properties
-## Configuration and formatting changes
 ## Redesigned connectors for PCF
 
