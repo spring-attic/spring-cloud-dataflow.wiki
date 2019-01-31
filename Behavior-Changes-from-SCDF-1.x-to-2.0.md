@@ -12,11 +12,11 @@ Following are the important themes to pay attention to when switching over from 
 
 - [Single-server for all the supported platforms](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#single-server-for-all-the-supported-platforms)
 - [Classic mode is deprecated](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#classic-mode-is-deprecated)
+- [Configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
 - [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
 - [Deprecating Metrics Collector in favor of Micrometer](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#metrics-collector-is-deprecated-in-favor-of-micrometer)
 - [Changes to whitelist-properties](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#changes-to-whitelist-properties)
 - Configuration and formatting changes
-- [Property configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
 - [Redesigned cloud-connectors for PCF](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#redesigned-connectors-for-pcf)
 
 ## Single-server for all the supported platforms
@@ -28,17 +28,20 @@ The other notable benefit to this approach is the ability to configure the singl
 
 The [getting-started](http://docs.spring.io/spring-cloud-dataflow/docs/2.0.0.BUILD-SNAPSHOT/reference/htmlsingle/#getting-started) steps for each platform remains mostly the same. One significant change is how Tasks are configured, as we are opening up the capability for Tasks to be launched across different platforms as well.
 
-Laastly, we intend to continue to support the Spring Cloud Data Flow's v1.x branch of CloudFoundry-server, Local-server, and Kubernetes-server for a period of at least a year from the general availability of v2.0 GA release.
+Lastly, we intend to continue to support the Spring Cloud Data Flow's v1.x branch of CloudFoundry-server, Local-server, and Kubernetes-server for a period of at least a year from the general availability of v2.0 GA release.
 
 ## Classic-mode is deprecated
 The 1.x series, we used to have two different modes for streams, i.e., Classic and Skipper-modes. In v2.0, there is just one mode, and it is the Skipper-mode by default to deploy streams. In this mode, it is _required_ to provision and configure Skipper as a companion service to SCDF, not only to deploy and manage event-driven streaming applications but also leverage Skipper to rolling-upgrade and rolling-downgrade them. 
 
 The Data Flow server creates and launches tasks as before, so no change between 1.x and 2.0; however, there's additional flexibility now to pick-and-choose the platform backend to orchestrate Tasks.
 
+## Configuration changes for Kubernetes
+Any global configuration override of [KubernetesDeployerProperties](https://github.com/spring-cloud/spring-cloud-deployer-kubernetes/blob/master/src/main/java/org/springframework/cloud/deployer/spi/kubernetes/KubernetesDeployerProperties.java) such as `readinessProbeDelay`, `livenessProbePath `, or others, they should be represented in Skipper's platform-specific "account" following the conventions defined in the binder-specific configurations. See [`skipper-config-rabbit.yaml`](https://github.com/spring-cloud/spring-cloud-dataflow/blob/master/src/kubernetes/skipper/skipper-config-rabbit.yaml#L8-L23) and [`skipper-config-kafka.yaml`](https://github.com/spring-cloud/spring-cloud-dataflow/blob/master/src/kubernetes/skipper/skipper-config-kafka.yaml) for reference. Specifically, pay attention to the "accounts" hierarchy, and the relevant sub-properties chained under it - any global `KubernetesDeployerProperties` override will have to be setup at this level.
+
+
 ## Analytics component moved to a standalone application
 ## Metrics Collector is deprecated in favor of Micrometer 
 ## Changes to whitelist-properties
 ## Configuration and formatting changes
-## Configuration property changes for Kubernetes
 ## Redesigned connectors for PCF
 
