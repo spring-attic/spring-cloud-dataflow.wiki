@@ -12,7 +12,7 @@ Following are the important themes to pay attention to when switching over from 
 
 - [Single-server for all the supported platforms](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#single-server-for-all-the-supported-platforms)
 - [Classic mode is deprecated](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#classic-mode-is-deprecated)
-- Configuration and formatting changes
+- [Configuration format changes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-format-changes)
 - [Configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
 - [Deprecating Metrics Collector in favor of Micrometer](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#metrics-collector-is-deprecated-in-favor-of-micrometer)
 - [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
