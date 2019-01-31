@@ -16,6 +16,7 @@ Following are the important themes to pay attention to when switching over from 
 - [Configuration changes for Kubernetes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#configuration-property-formatting-changes)
 - [Deprecating Metrics Collector in favor of Micrometer](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#metrics-collector-is-deprecated-in-favor-of-micrometer)
 - [Analytics component moved to a standalone application](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#analytics-component-moved-to-a-standalone-application)
+- [Security changes](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#security-changes)
 - [Changes to whitelist-properties](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#changes-to-whitelist-properties)
 - [Redesigned cloud-connectors for PCF](https://github.com/spring-cloud/spring-cloud-dataflow/wiki/Behavior-Changes-from-SCDF-1.x-to-2.0#redesigned-connectors-for-pcf)
 
@@ -84,6 +85,9 @@ Notes:
 - The "Analytics" code from SCDF including the UI fragments were separated into a standalone project. If someone wants to use it, they can fork the standalone project.
 - Field Value Counter, Aggregate Counter, and Counter applications will be renamed to include "redis" in the name because that's the only store it supports today anyway.
 - In the future, we will create Micrometer based "new apps" to replicate what the Field Value Counter, Aggregate Counter, and Counter apps have to offer today, functionality-wise.
+
+## Security changes
+TODO: Define OAuth2/OpenIDConnect architecture, benefits, and the new value-adds including the end-to-end LDAP-UAA sample.
 
 ## Changes to whitelist-properties
 ## Redesigned connectors for PCF
