@@ -92,3 +92,32 @@ TODO: Define OAuth2/OpenIDConnect architecture, benefits, and the new value-adds
 ## Changes to whitelist-properties
 ## Redesigned connectors for PCF
 
+## Working with Databases
+
+Starting with Dataflow 2.x database schema is now managed with a flyway. Skipper has always managed its schema with flyway meaning we now have things working in a same way. This section tries to provide more detailed information how things work with databases.
+
+
+While we do have a support using same database with Dataflow and Skipper, we highly recommend to use different databases as it will make things much simpler to handle.
+
+
+We're currently bundling drivers for H2, MariaDB, Postgres and SQL Server. If there is a need to use any other drivers a custom build is needed for both Dataflow and Skipper.
+
+
+When upgrading to Dataflow 2.0.x and Skipper 2.0.x, migration is done automatically. It is adviced that before attempting to do a migration, Dataflow needs to be in version 1.7.x and Skipper in version 1.1.x.
+
+### Flyway with Dataflow/Skipper
+Originally when Skipper's flyway integration were added we didn't rename its schema table and it defaults to `flyway_schema_history`. This created a problem when wanting to run Dataflow in a same schema, thus we had to name that table in Dataflow as `flyway_schema_history_dataflow`. At this time we didn't want to rename this table in a Skipper.
+
+Flyway usually expects an empty database if starting a product first time. However this would not work with a shared database as either Skipper or Dataflow is always started first. We have fixed this by doing a Flyway baselining automatically and then checking if we need to just start from scratch or start doing a real migration from old versions.
+
+### Skipper Schema Changes
+On a Skipper side there are no schema changes apart from a changes how `hibernate_sequence` is created as it would be shared with Dataflow if a shared database is used.
+
+### Dataflow Schema Changes
+On a Dataflow side schema changes relates to few things. Firstly we are now fully using jpa/hibernate with Dataflow's own tables this some changes had to be done. Secondly as we don't support running Dataflow without skipper anymore this classic mode needs some migrations. Thirdly we started to manage schemas for Spring Cloud Task and Batch.
+
+### Issues
+
+**Can't use MariaDB**
+
+We currently don't support using MariaDB which is slightly strange because we bundle MariaDB jdbc driver. Reason for this is that we had to use MariaDB driver 2.4.0 which is a first driver version reporting database type as `mariadb` if used with a proper mariadb jdbc url. MySQL and MariaDB in their latest versions are not compatible with each others anymore and world is just not fully ready to identify `mysql` and `mariadb` as a different database types. We expect these issues to get fixed in future releases. Possible workaround for this is to do a custom build and downgrade MariaDB driver.
