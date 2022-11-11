@@ -27,3 +27,6 @@ SCS does not work in SB3 (not auto-configured).
 
 * SCS removed from SC BOM -> SCS deps **MUST** be removed from apps pom.xml
 * SCS props **SHOULD** be removed from the app props
+
+== Native Support 
+TODO
