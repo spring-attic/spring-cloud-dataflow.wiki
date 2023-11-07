@@ -85,6 +85,10 @@ alias oracle-start="docker run --name test-oracle -d -p 1521:1521 -e ORACLE_PASS
 alias oracle-stop="docker stop test-oracle "
 
 alias oracle-kill="docker stop test-oracle && docker rm test-oracle "
+
+alias colima-start="colima start --arch x86_64 --memory 4 "
+alias colima-stop="colima stop "
+
 ```
 
 ==== References
