@@ -63,9 +63,9 @@ No matter where you are running the container from, you must always have Colima 
 
 === Running Dataflow locally against Oracle
 * Ensure Oracle container running locally (above)
-* **TODO NYI** Include the Oracle driver by building Dataflow w/ the `oracle-local` profile as follows:
+* **TODO NYI** Include the Oracle driver by building Dataflow w/ the `local-dev-oracle` profile as follows:
 
-    ./mvnw clean install -DskipTests -Poracle-local
+    ./mvnw clean install -DskipTests -s .settings.xml -Plocal-dev-oracle
 
 * Set the following env vars before running Dataflow:
 
