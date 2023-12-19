@@ -1,3 +1,11 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+endif::[]
+
 = Oracle on Mac ARM64
 
 There is currently no free Oracle database port readily available that can run on ARM64 architecture (Mac M1/M2).
@@ -30,7 +38,7 @@ No matter where you are running the container from, you must always have Colima 
 
     colima start --arch x86_64 --memory 4
 
-=== Run container in Docker
+=== Run Oracle container in Docker
 * Ensure Colima is started (above)
 * Start the container w/ the following command:
 
@@ -39,6 +47,23 @@ No matter where you are running the container from, you must always have Colima 
 * Stop the container w/ the following command:
 
     docker stop test-oracle
+
+* Stop Colima w/ the following command:
+
+    colima stop
+
+=== Run MSSQL container in Docker
+
+NOTE: This is a hijack of this Oracle specific document, but the same steps can be used to run an MSSQL container as follows:
+
+* Ensure Colima is started (above)
+* Start the container w/ the following command:
+
+    docker run --name test-mssql -d -p 1443:1443 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=MSSqlServer_RootPassword1 mcr.microsoft.com/mssql/server:2022-latest 
+
+* Stop the container w/ the following command:
+
+    docker stop test-mssql
 
 * Stop Colima w/ the following command:
 
