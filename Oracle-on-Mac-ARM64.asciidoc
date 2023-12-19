@@ -59,7 +59,7 @@ NOTE: This is a hijack of this Oracle specific document, but the same steps can 
 * Ensure Colima is started (above)
 * Start the container w/ the following command:
 
-    docker run --name test-mssql -d -p 1443:1443 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=MSSqlServer_RootPassword1 mcr.microsoft.com/mssql/server:2022-latest 
+    docker run --name test-mssql --hostname test-mssql -d -p 1443:1443 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=MSSqlServer_RootPassword1 mcr.microsoft.com/mssql/server:2022-latest 
 
 * Stop the container w/ the following command:
 
