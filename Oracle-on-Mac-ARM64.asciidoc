@@ -52,31 +52,6 @@ No matter where you are running the container from, you must always have Colima 
 
     colima stop
 
-=== Run MSSQL container in Docker
-
-NOTE: This is a hijack of this Oracle specific document, but the same steps can be used to run an MSSQL container as follows:
-
-* Ensure Colima is started (above)
-* Start the container w/ the following command:
-
-    docker run --name test-mssql --hostname test-mssql -d -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=MSSqlServer_RootPassword1 mcr.microsoft.com/mssql/server:2022-latest 
-
-* Stop the container w/ the following command:
-
-    docker stop test-mssql
-
-* Stop Colima w/ the following command:
-
-    colima stop
-
-* Set the following properties to run Dataflow against the container
-
-      export SPRING_DATASOURCE_URL="jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true"
-      export SPRING_DATASOURCE_USERNAME=sa
-      export SPRING_DATASOURCE_PASSWORD="MSSqlServer_RootPassword1"
-      export SPRING_DATASOURCE_DRIVER_CLASS_NAME=com.microsoft.sqlserver.jdbc.SQLServerDriver
-
-
 === Run container in Testcontainers
 * Ensure Colima is started (above)
 * Set the following environment variables:
@@ -96,7 +71,7 @@ NOTE: This is a hijack of this Oracle specific document, but the same steps can 
 
 === Running Dataflow locally against Oracle
 * Ensure Oracle container running locally (above)
-* **TODO NYI** Include the Oracle driver by building Dataflow w/ the `local-dev-oracle` profile as follows:
+* Include the Oracle driver by building Dataflow w/ the `local-dev-oracle` profile as follows:
 
     ./mvnw clean install -DskipTests -s .settings.xml -Plocal-dev-oracle
 
