@@ -59,10 +59,11 @@ No matter where you are running the container from, you must always have Colima 
     export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
     export DOCKER_HOST="unix://${HOME}/.colima/docker.sock"
 
-* Create and start an `OracleContainer` in your tests such as:
+* Create and start an `MSSQLServerContainer` in your tests such as:
 
-    OracleContainer container = new OracleContainer(DockerImageName.parse("gvenzl/oracle-xe")
-        .withTag("18-slim-faststart"));
+    MSSQLServerContainer container = new MSSQLServerContainer(
+	DockerImageName.parse(MSSQLServerContainer.IMAGE).withTag("2022-latest"))
+			.acceptLicense();
     container.start();
 
 * Once you are finished running the container you can stop Colima w/ the following command:
