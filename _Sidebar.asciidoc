@@ -1,5 +1,6 @@
 * link:https://github.com/spring-cloud/spring-cloud-dataflow/wiki[Home]
 * link:Spring-Boot-3.x-support[Spring Boot 3.x Support]
 * link:Oracle-on-Mac-ARM64[Running Oracle on Mac ARM64]
+* link:MSSQL-on-Mac-ARM64[Running MSSQL on Mac ARM64]
 * link:Working-with-the-Code[Working with the Code]
 * link:Reporting-Issues.md[Github Issues]
