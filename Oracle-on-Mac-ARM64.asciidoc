@@ -59,7 +59,7 @@ NOTE: This is a hijack of this Oracle specific document, but the same steps can 
 * Ensure Colima is started (above)
 * Start the container w/ the following command:
 
-    docker run --name test-mssql --hostname test-mssql -d -p 1443:1443 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=MSSqlServer_RootPassword1 mcr.microsoft.com/mssql/server:2022-latest 
+    docker run --name test-mssql --hostname test-mssql -d -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=MSSqlServer_RootPassword1 mcr.microsoft.com/mssql/server:2022-latest 
 
 * Stop the container w/ the following command:
 
@@ -68,6 +68,14 @@ NOTE: This is a hijack of this Oracle specific document, but the same steps can 
 * Stop Colima w/ the following command:
 
     colima stop
+
+* Set the following properties to run Dataflow against the container
+
+      export SPRING_DATASOURCE_URL="jdbc:sqlserver://localhost:1433;encrypt=true;trustServerCertificate=true"
+      export SPRING_DATASOURCE_USERNAME=sa
+      export SPRING_DATASOURCE_PASSWORD="MSSqlServer_RootPassword1"
+      export SPRING_DATASOURCE_DRIVER_CLASS_NAME=com.microsoft.sqlserver.jdbc.SQLServerDriver
+
 
 === Run container in Testcontainers
 * Ensure Colima is started (above)
