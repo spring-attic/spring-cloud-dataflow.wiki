@@ -42,7 +42,7 @@ No matter where you are running the container from, you must always have Colima 
 * Ensure Colima is started (above)
 * Start the container w/ the following command:
 
-    docker run --name test-DB2 --hostname test-DB2 -d -p 1433:1433 -e ACCEPT_EULA=Y -e DB2_SA_PASSWORD=DB2Server_RootPassword1 mcr.microsoft.com/DB2/server:2022-latest
+    docker run --name test-db2 --hostname test-db2 -d -p 50000:50000 -e LICENSE=accept -e DB2INSTANCE=spring -e DB2INST1_PASSWORD=spring -e DBNAME=dataflow --privileged=true ibmcom/db2:latest
 
 * Stop the container w/ the following command:
 
