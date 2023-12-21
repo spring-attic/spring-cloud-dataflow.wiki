@@ -70,6 +70,8 @@ No matter where you are running the container from, you must always have Colima 
 
     colima stop
 
+TIP: You can also simply implement the https://github.com/spring-cloud/spring-cloud-dataflow/blob/main/spring-cloud-dataflow-test/src/main/java/org/springframework/cloud/dataflow/server/db/DB2_11_5_ContainerSupport.java[DB2_11_5_ContainerSupport] interface in your test class which will handle the above setup.
+
 === Running Dataflow locally against DB2
 * Ensure DB2 container running locally (above)
 * Include the DB2 driver by building Dataflow w/ the `local-dev-db2` profile as follows:

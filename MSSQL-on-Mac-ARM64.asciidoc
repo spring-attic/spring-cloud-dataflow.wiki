@@ -70,6 +70,8 @@ No matter where you are running the container from, you must always have Colima 
 
     colima stop
 
+TIP: You can also simply implement one of the https://github.com/spring-cloud/spring-cloud-dataflow/blob/main/spring-cloud-dataflow-test/src/main/java/org/springframework/cloud/dataflow/server/db/SqlServer_2017_ContainerSupport.java[SqlServer_2017_ContainerSupport], https://github.com/spring-cloud/spring-cloud-dataflow/blob/main/spring-cloud-dataflow-test/src/main/java/org/springframework/cloud/dataflow/server/db/SqlServer_2019_ContainerSupport.java[SqlServer_2019_ContainerSupport], or https://github.com/spring-cloud/spring-cloud-dataflow/blob/main/spring-cloud-dataflow-test/src/main/java/org/springframework/cloud/dataflow/server/db/SqlServer_2022_ContainerSupport.java[SqlServer_2022_ContainerSupport] interfaces in your test class which will handle the above setup.
+
 === Running Dataflow locally against MSSQL
 * Ensure MSSQL container running locally (above)
 * Include the MSSQL driver by building Dataflow w/ the `local-dev-mssql` profile as follows:

@@ -69,6 +69,8 @@ No matter where you are running the container from, you must always have Colima 
 
     colima stop
 
+TIP: You can also simply implement the https://github.com/spring-cloud/spring-cloud-dataflow/blob/main/spring-cloud-dataflow-test/src/main/java/org/springframework/cloud/dataflow/server/db/Oracle_XE_18_ContainerSupport.java[Oracle_XE_18_ContainerSupport] interface in your test class which will handle the above setup.
+
 === Running Dataflow locally against Oracle
 * Ensure Oracle container running locally (above)
 * Include the Oracle driver by building Dataflow w/ the `local-dev-oracle` profile as follows:
